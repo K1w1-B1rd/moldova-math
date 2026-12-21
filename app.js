@@ -30,6 +30,40 @@ const bank = {
 const sectionsNode = document.querySelector('#sections');
 const libraryNode = document.querySelector('#library');
 const bankNode = document.querySelector('#task-bank');
+const selectionLink = document.querySelector('#selection-link');
+const selectionCount = document.querySelector('#selection-count');
+const storageKey = 'prosto-matematika-moldova.selection.v1';
+const exerciseIndex = new Map();
+for (const [route, collection] of Object.entries(bank)) {
+  const section = sections.find(entry => entry.id === route.split('/')[0]);
+  collection.entries = collection.items.map((item, index) => {
+    const identity = item.id ?? JSON.stringify(item.equation ?? [item.a, item.b]);
+    const entry = { id: route + ':' + identity, item, number: index + 1, route, section };
+    exerciseIndex.set(entry.id, entry);
+    return entry;
+  });
+}
+let savedIds = [];
+try {
+  const value = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(value)) savedIds = value.filter(id => exerciseIndex.has(id));
+} catch {
+  // Session selections still work when browser storage is unavailable.
+}
+const basket = new Set(savedIds);
+let returnRoute = '#9/1';
+
+function setSelected(entry, selected) {
+  if (selected) basket.add(entry.id);
+  else basket.delete(entry.id);
+  selectionCount.textContent = String(basket.size);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...basket]));
+  } catch {
+    // Defer to the current session when persistence is blocked.
+  }
+}
+
 
 function element(tag, classes = '', text = '') {
   const node = document.createElement(tag);
@@ -60,7 +94,8 @@ function formulaParts(tokens) {
   return tokens.map(token => Array.isArray(token) ? fraction(...token) : token);
 }
 
-function taskCard(item, number) {
+function taskCard(entry, inSelection = false, position = entry.number) {
+  const { item } = entry;
   const card = element('article', 'task');
   const formula = element('p', 'formula');
   if (item.equation) {
@@ -81,7 +116,30 @@ function taskCard(item, number) {
   answer.addEventListener('toggle', () => {
     answer.firstElementChild.textContent = answer.open ? 'Скрыть ответ' : 'Показать ответ';
   });
-  card.append(element('h3', '', 'Задание ' + String(number).padStart(2, '0')), formula, answer);
+  const heading = element('div', 'task-heading');
+  const title = element('h3', '', 'Задание ' + String(position).padStart(2, '0'));
+  const toggle = element('button', 'button selection-toggle');
+  toggle.type = 'button';
+  function paintToggle() {
+    const selected = basket.has(entry.id);
+    toggle.textContent = inSelection ? 'Убрать' : selected ? 'В подборке' : 'В подборку';
+    if (!inSelection) toggle.setAttribute('aria-pressed', String(selected));
+    toggle.setAttribute('aria-label', toggle.textContent + ' — задание ' + position);
+  }
+  paintToggle();
+  toggle.addEventListener('click', () => {
+    setSelected(entry, !basket.has(entry.id));
+    if (inSelection) render();
+    else paintToggle();
+  });
+  heading.append(title, toggle);
+  card.append(heading);
+  if (inSelection) {
+    const origin = element('a', 'task-origin', exerciseSource(entry));
+    origin.href = '#' + entry.route;
+    card.append(origin);
+  }
+  card.append(formula, answer);
   return card;
 }
 
@@ -119,14 +177,13 @@ function renderExercises(collection, number) {
   indicator.setAttribute('aria-live', 'polite');
   pager.append(prev, indicator, next);
 
-  const numbered = collection.items.map((item, index) => ({ item, number: index + 1 }));
   const pageSize = 10;
   let page = 0;
   function showPage() {
-    const selected = numbered.filter(entry => !filter.value || entry.item.type === filter.value);
+    const selected = collection.entries.filter(entry => !filter.value || entry.item.type === filter.value);
     const pages = Math.ceil(selected.length / pageSize);
     const start = page * pageSize;
-    tasks.replaceChildren(...selected.slice(start, start + pageSize).map(entry => taskCard(entry.item, entry.number)));
+    tasks.replaceChildren(...selected.slice(start, start + pageSize).map(entry => taskCard(entry)));
     total.textContent = 'Заданий: ' + selected.length;
     indicator.textContent = (page + 1) + ' из ' + pages;
     prev.disabled = page === 0;
@@ -140,8 +197,63 @@ function renderExercises(collection, number) {
   showPage();
 }
 
+function exerciseSource(entry) {
+  const n = entry.route.split('/')[1];
+  return entry.section.label + (entry.section.id === '9' ? '' : ' · ' + entry.section.detail)
+    + ' · № ' + n + ' · задание ' + entry.number;
+}
+
+function renderSelection() {
+  const entries = [...basket].map(id => exerciseIndex.get(id));
+  const header = element('div', 'bank-header');
+  const title = element('div');
+  title.append(element('h2', '', 'Подборка заданий'), element('p', '', 'Заданий: ' + entries.length));
+  const actions = element('div', 'selection-actions');
+  const back = element('a', 'button', 'Вернуться к заданиям');
+  back.href = returnRoute;
+  const download = element('button', 'button selection-download', 'Скачать подборку в PDF');
+  download.type = 'button';
+  download.disabled = entries.length === 0;
+  actions.append(back, download);
+  header.append(title, actions);
+  const message = element('p', 'selection-message');
+  message.setAttribute('role', 'status');
+  download.addEventListener('click', async () => {
+    download.disabled = true;
+    message.textContent = 'Готовлю PDF…';
+    try {
+      await downloadSelectionPdf(entries.map(entry => ({ item: entry.item, source: exerciseSource(entry) })));
+      message.textContent = 'PDF готов.';
+    } catch (error) {
+      console.error(error);
+      message.textContent = 'Не удалось создать PDF. Попробуй обновить страницу и повторить.';
+    } finally {
+      download.disabled = false;
+    }
+  });
+  bankNode.replaceChildren(header, message);
+  if (entries.length) {
+    const tasks = element('div', 'task-grid');
+    tasks.append(...entries.map((entry, index) => taskCard(entry, true, index + 1)));
+    bankNode.append(tasks);
+  } else {
+    bankNode.append(element('div', 'empty', 'Нажми «В подборку» у нужных заданий, чтобы собрать свой лист.'));
+  }
+}
+
 function render() {
+  selectionCount.textContent = String(basket.size);
+  const isSelection = location.hash === '#selection';
+  sectionsNode.hidden = isSelection;
+  libraryNode.hidden = isSelection;
+  if (isSelection) {
+    selectionLink.setAttribute('aria-current', 'page');
+    renderSelection();
+    return;
+  }
+  selectionLink.removeAttribute('aria-current');
   const { section, number } = readRoute();
+  returnRoute = '#' + section.id + '/' + number;
   sectionsNode.replaceChildren(...sections.map(entry => {
     const link = element('a', 'section-link');
     link.href = '#' + entry.id + '/1';
@@ -173,8 +285,11 @@ function render() {
   }
 }
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  render();
+  if (location.hash === '#selection') document.querySelector('#bank').scrollIntoView();
+});
 render();
-if (location.hash.includes('/')) {
+if (location.hash.includes('/') || location.hash === '#selection') {
   document.querySelector('#bank').scrollIntoView();
 }

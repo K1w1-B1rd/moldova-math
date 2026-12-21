@@ -6,17 +6,22 @@
   <meta name="theme-color" content="#292144">
   <meta name="description" content="Банк заданий по математике для экзаменов Молдовы. 9-й класс и BAC по двум профилям.">
   <title>Просто математика · Молдова</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=selection1">
   <script defer src="data/grade9-number1.js"></script>
   <script defer src="grade9-number3.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="pdf/jspdf.umd.min.js"></script>
+  <script defer src="pdf/selection-pdf.js"></script>
+  <script defer src="app.js?v=selection1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
   <header class="top">
     <div class="shell top-row">
       <a class="brand" href="#bank"><span class="logo" aria-hidden="true">π</span>Просто математика</a>
-      <a class="telegram" href="https://t.me/prostomatematikka">Telegram</a>
+      <div class="top-actions">
+        <a id="selection-link" class="button selection-link" href="#selection">Подборка <span id="selection-count" aria-live="polite">0</span></a>
+        <a class="telegram" href="https://t.me/prostomatematikka">Telegram</a>
+      </div>
     </div>
   </header>
   <main id="main">
