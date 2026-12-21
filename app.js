@@ -4,6 +4,17 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/3': {
+    title: 'Уравнения',
+    description: 'Реши уравнение на множестве действительных чисел. Запиши все корни.',
+    items: grade9Number3,
+    pdf: 'Moldova_9_N3_100_uravneniy.pdf',
+    types: {
+      linear: 'Линейные',
+      quadratic: 'Квадратные',
+      rational: 'Дробно-рациональные',
+    },
+  },
   '9/1': {
     title: 'Действия с целыми числами',
     items: grade9Number1,
@@ -45,15 +56,27 @@ function signed(value) {
   return String(value).replace('-', '−');
 }
 
+function formulaParts(tokens) {
+  return tokens.map(token => Array.isArray(token) ? fraction(...token) : token);
+}
+
 function taskCard(item, number) {
   const card = element('article', 'task');
   const formula = element('p', 'formula');
-  formula.append('Пусть ', element('span', 'expression', 'a = ' + item.a), ' и ',
-    element('span', 'expression', 'b = ' + item.b), '.');
+  if (item.equation) {
+    formula.append(...formulaParts(item.equation));
+  } else {
+    formula.append('Пусть ', element('span', 'expression', 'a = ' + item.a), ' и ',
+      element('span', 'expression', 'b = ' + item.b), '.');
+  }
   const answer = element('details');
   const answerText = element('p', 'formula answer');
-  const [a, b, q] = item.answer.map(signed);
-  answerText.append('a = ' + a + ', b = ' + b + ', ', fraction('b', 'a'), ' = ' + q);
+  if (item.equation) {
+    answerText.append(...formulaParts(item.answer));
+  } else {
+    const [a, b, q] = item.answer.map(signed);
+    answerText.append('a = ' + a + ', b = ' + b + ', ', fraction('b', 'a'), ' = ' + q);
+  }
   answer.append(element('summary', '', 'Показать ответ'), answerText);
   answer.addEventListener('toggle', () => {
     answer.firstElementChild.textContent = answer.open ? 'Скрыть ответ' : 'Показать ответ';
@@ -66,7 +89,8 @@ function renderExercises(collection, number) {
   const heading = element('div', 'bank-header');
   const title = element('div');
   const description = element('p');
-  description.append('Найди значения a, b и ', fraction('b', 'a'), '.');
+  if (collection.description) description.textContent = collection.description;
+  else description.append('Найди значения a, b и ', fraction('b', 'a'), '.');
   title.append(element('h2', '', '№ ' + number + '. ' + collection.title), description);
   const pdf = element('a', 'button', 'Скачать задания в PDF');
   pdf.href = collection.pdf;
