@@ -4,6 +4,13 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/7': {
+    title: 'Корни и степени',
+    description: 'Сравни числа или вычисли значение выражения. Покажи вычисления.',
+    items: grade9Number7,
+    pdf: 'Moldova_9_N7_100_zadaniy.pdf',
+    types: { compare: 'Сравнение', calculate: 'Вычисление' },
+  },
   '9/3': {
     title: 'Уравнения',
     description: 'Реши уравнение на множестве действительных чисел. Запиши все корни.',
@@ -37,7 +44,7 @@ const exerciseIndex = new Map();
 for (const [route, collection] of Object.entries(bank)) {
   const section = sections.find(entry => entry.id === route.split('/')[0]);
   collection.entries = collection.items.map((item, index) => {
-    const identity = item.id ?? JSON.stringify(item.equation ?? [item.a, item.b]);
+    const identity = item.id ?? JSON.stringify(item.statement ?? item.equation ?? [item.a, item.b]);
     const entry = { id: route + ':' + identity, item, number: index + 1, route, section };
     exerciseIndex.set(entry.id, entry);
     return entry;
@@ -91,14 +98,28 @@ function signed(value) {
 }
 
 function formulaParts(tokens) {
-  return tokens.map(token => Array.isArray(token) ? fraction(...token) : token);
+  return tokens.map(token => {
+    if (typeof token === 'string') return token;
+    if (Array.isArray(token)) return fraction(...token);
+    const radical = element('span', 'radical');
+    const sign = element('span', 'radical-sign', '√');
+    sign.setAttribute('aria-hidden', 'true');
+    const body = element('span', 'radicand');
+    body.setAttribute('aria-label', 'Подкоренное выражение');
+    body.append(...formulaParts(token.root));
+    radical.append(sign, body);
+    return radical;
+  });
 }
 
 function taskCard(entry, inSelection = false, position = entry.number) {
   const { item } = entry;
   const card = element('article', 'task');
   const formula = element('p', 'formula');
-  if (item.equation) {
+  if (item.statement) {
+    card.setAttribute('data-custom-statement', '');
+    formula.append(...formulaParts(item.statement));
+  } else if (item.equation) {
     formula.append(...formulaParts(item.equation));
   } else {
     formula.append('Пусть ', element('span', 'expression', 'a = ' + item.a), ' и ',
@@ -106,7 +127,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   }
   const answer = element('details');
   const answerText = element('p', 'formula answer');
-  if (item.equation) {
+  if (item.statement || item.equation) {
     answerText.append(...formulaParts(item.answer));
   } else {
     const [a, b, q] = item.answer.map(signed);
@@ -139,6 +160,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     origin.href = '#' + entry.route;
     card.append(origin);
   }
+  if (item.prompt) card.append(element('p', 'task-prompt', item.prompt));
   card.append(formula, answer);
   return card;
 }

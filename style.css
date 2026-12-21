@@ -126,3 +126,9 @@ summary { color: var(--violet); font-size: .92rem; font-weight: 650; cursor: poi
   .top-row { gap: 5px }
   .selection-link { padding-inline: 6px; font-size: .85rem }
 }
+
+.task-prompt { margin-bottom: 5px; font-size: .9rem; color: var(--muted) }
+.radical { display: inline-flex; white-space: nowrap; align-items: stretch; vertical-align: middle; line-height: 1 }
+.radical-sign { align-self: end; font-size: 2.45em; line-height: .96; margin-right: -.10em }
+.radicand { display: inline-block; border-top: 1px solid currentColor; padding: .18em .11em .06em .12em }
+[data-custom-statement] .formula { overflow-x: auto; padding-block: 3px; white-space: nowrap }
