@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#292144">
   <meta name="description" content="Банк заданий по математике для экзаменов Молдовы. 9-й класс и BAC по двум профилям.">
   <title>Просто математика · Молдова</title>
-  <link rel="stylesheet" href="style.css?v=n7">
+  <link rel="stylesheet" href="style.css?v=hero1">
   <script defer src="data/grade9-number1.js"></script>
   <script defer src="grade9-number3.js"></script>
   <script defer src="grade9-number7.js"></script>
   <script defer src="pdf/jspdf.umd.min.js"></script>
   <script defer src="selection-pdf-n7.js"></script>
-  <script defer src="app.js?v=n7"></script>
+  <script defer src="app.js?v=hero1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -26,17 +26,20 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="main-title">
+    <section class="hero" id="bank-hero" aria-labelledby="main-title">
       <div class="shell hero-row">
         <div>
           <p class="eyebrow">Экзамены Молдовы</p>
           <h1 id="main-title">Банк задач<br>по математике</h1>
           <p>Выбери класс, профиль и номер задания, чтобы начать тренировку.</p>
         </div>
-        <div class="paper" aria-hidden="true">
-          <div class="paper-label">ЗАДАНИЕ № 1</div>
-          <div class="paper-expression">a = 3 − 7<br>b = (−2)<sup>3</sup></div>
-          <div class="paper-result"><span class="fraction"><span>b</span><span>a</span></span><span>= 2</span></div>
+        <div class="paper" id="hero-card">
+          <div class="paper-label" id="hero-card-label"></div>
+          <div class="paper-topic" id="hero-card-topic"></div>
+          <div class="paper-expression" aria-hidden="true">
+            <span id="hero-card-first"></span>
+            <span id="hero-card-second"></span>
+          </div>
         </div>
       </div>
     </section>

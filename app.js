@@ -1,3 +1,66 @@
+const heroCards = {
+  '9': [
+    ['Действия с целыми числами', 'a = −3 + 7', 'b = (−2)³', 'grid', 262],
+    ['Планиметрия', 'MN ∥ AC', 'P = 2(a + b)', 'shape', 181],
+    ['Уравнения', 'x² − 5x + 6 = 0', 'S = {…}', 'axes', 229],
+    ['Практические задачи', 'p = 20%', '500 · 1,20', 'stripe', 26],
+    ['Графики и функции', 'y = x² − 4', 'M(x; y)', 'axes', 205],
+    ['Неравенства', 'x² − 5x ≤ 6', 'x ∈ ℤ', 'line', 294],
+    ['Корни и степени', '√48 = 4√3', '2⁻³ · 2⁵ = 4', 'radial', 274],
+    ['Площади и диагонали', 'd² = a² + b²', 'S = πr²', 'shape', 169],
+    ['Текстовые задачи', 's = v · t', 'v₂ − v₁ = 15', 'stripe', 16],
+    ['Объёмы и высоты', 'V = a · b · h', 'h = ?', 'shape', 214],
+    ['Алгебраические дроби', '(x² − 9) : (x − 3)', 'x ≠ 3', 'grid', 318],
+    ['Функции с параметром', 'f(x) = mx² + 4x', 'm ≠ 0', 'axes', 241],
+  ],
+  '12-real': [
+    ['Степени и логарифмы', 'log₄ 16 = 2', '8² · 8⁻¹ = 8', 'radial', 227],
+    ['Уравнения и неравенства', 'log₂(x + 2) = 3', 'x + 2 > 0', 'line', 270],
+    ['Многочлены и уравнения', 'P(x) = x³ − 8', 'P(2) = 0', 'axes', 207],
+    ['Комплексные числа', 'z = 3 + 4i', '|z| = 5', 'orbit', 300],
+    ['Неравенства и матрицы', '2ˣ ≥ 8', 'det A ≠ 0', 'grid', 248],
+    ['Планиметрия', '∠AOB = 60°', 'AB — хорда', 'orbit', 165],
+    ['Призмы и пирамиды', 'V = Sосн · h', 'h = ?', 'shape', 191],
+    ['Треугольники и окружности', 'S = ½ab sin C', '∠A = 2∠B', 'shape', 24],
+    ['Функции и прогрессии', 'f(x) = 3 − 2|x|', 'bₙ₊₁ = q · bₙ', 'line', 285],
+    ['Производная и касательная', 'f′(x₀) = k', 'y = kx + b', 'axes', 214],
+    ['Вероятность', 'P(A) = m : n', '0 ≤ P(A) ≤ 1', 'dots', 152],
+    ['Бином Ньютона', '(a + b)²', 'a² + 2ab + b²', 'grid', 320],
+  ],
+  '12-human': [
+    ['Числовые выражения', '√81 = 9', '3⁻² = 1 : 9', 'radial', 305],
+    ['Матрицы и комплексные числа', 'det A ≠ 0', 'i² = −1', 'grid', 236],
+    ['Модели и выражения', 'V(t) = 450 − 25t', 'log₃ 27 = 3', 'axes', 216],
+    ['Логарифмы и системы', 'log₅ 25 = 2', 'z₁ + z₂ = 4', 'orbit', 279],
+    ['Квадратные уравнения', 'x₁ + x₂ = −p', 'x₁ · x₂ = q', 'grid', 256],
+    ['Углы и длины', '∠ABC = 30°', 'L = 2πr', 'orbit', 178],
+    ['Куб и параллелепипед', 'S = 6a²', 'd = a√3', 'shape', 198],
+    ['Ромб и параллелограмм', 'S = a · h', 'P = 2(a + b)', 'shape', 161],
+    ['Конус и пирамида', 'V = ⅓Sосн · h', 'r = 6', 'shape', 233],
+    ['Показательная функция', 'f(x) = 2ˣ', 'a > 1', 'axes', 313],
+    ['Функции и неравенства', 'f(x) = 4x + 5', 'f(x) ≥ g(x)', 'line', 219],
+    ['Прогрессии', 'aₙ = a₁ + (n − 1)d', 'bₙ₊₁ = q · bₙ', 'stripe', 38],
+    ['Вероятность', 'P(A) = 0,2', 'P(Ā) = 0,8', 'dots', 151],
+    ['Проценты и среднее', '250 · 1,20', 'x̄ = (a + b + c) : 3', 'stripe', 345],
+  ],
+};
+
+function renderHero(section, number, isSelection) {
+  const hero = document.querySelector('#bank-hero');
+  const paper = document.querySelector('#hero-card');
+  const [topic, first, second, motif, hue] = isSelection
+    ? ['Тренировочный лист', 'Выбранные задания', 'Один PDF', 'stripe', 262]
+    : heroCards[section.id][number - 1];
+  hero.style.setProperty('--hero-hue', String(hue));
+  paper.dataset.motif = motif;
+  document.querySelector('#hero-card-label').textContent = isSelection
+    ? 'Подборка'
+    : 'Задание № ' + number;
+  document.querySelector('#hero-card-topic').textContent = topic;
+  document.querySelector('#hero-card-first').textContent = first;
+  document.querySelector('#hero-card-second').textContent = second;
+}
+
 const sections = [
   { id: '9', label: '9-й класс', detail: 'Гимназический экзамен', count: 12 },
   { id: '12-real', label: '12-й класс', detail: 'Реальный профиль · BAC', count: 12 },
@@ -266,6 +329,8 @@ function renderSelection() {
 function render() {
   selectionCount.textContent = String(basket.size);
   const isSelection = location.hash === '#selection';
+  const { section, number } = readRoute();
+  renderHero(section, number, isSelection);
   sectionsNode.hidden = isSelection;
   libraryNode.hidden = isSelection;
   if (isSelection) {
@@ -274,7 +339,6 @@ function render() {
     return;
   }
   selectionLink.removeAttribute('aria-current');
-  const { section, number } = readRoute();
   returnRoute = '#' + section.id + '/' + number;
   sectionsNode.replaceChildren(...sections.map(entry => {
     const link = element('a', 'section-link');
@@ -312,6 +376,6 @@ window.addEventListener('hashchange', () => {
   if (location.hash === '#selection') document.querySelector('#bank').scrollIntoView();
 });
 render();
-if (location.hash.includes('/') || location.hash === '#selection') {
+if (location.hash === '#selection') {
   document.querySelector('#bank').scrollIntoView();
 }
