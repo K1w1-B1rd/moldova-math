@@ -67,6 +67,19 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/9': {
+    title: 'Текстовые задачи',
+    description: 'Составь уравнение или систему и запиши ответ с единицами измерения.',
+    items: grade9Number9,
+    pdf: 'Moldova_9_N9_100_zadaniy.pdf',
+    types: {
+      scores: 'Баллы, числа и покупки',
+      road: 'Движение по прямой',
+      water: 'Движение по воде',
+      work: 'Совместная работа',
+      mix: 'Смеси и сплавы',
+    },
+  },
   '9/7': {
     title: 'Корни и степени',
     description: 'Сравни числа или вычисли значение выражения. Покажи вычисления.',
@@ -107,7 +120,7 @@ const exerciseIndex = new Map();
 for (const [route, collection] of Object.entries(bank)) {
   const section = sections.find(entry => entry.id === route.split('/')[0]);
   collection.entries = collection.items.map((item, index) => {
-    const identity = item.id ?? JSON.stringify(item.statement ?? item.equation ?? [item.a, item.b]);
+    const identity = item.id ?? JSON.stringify(item.problem ?? item.statement ?? item.equation ?? [item.a, item.b]);
     const entry = { id: route + ':' + identity, item, number: index + 1, route, section };
     exerciseIndex.set(entry.id, entry);
     return entry;
@@ -179,7 +192,10 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   const { item } = entry;
   const card = element('article', 'task');
   const formula = element('p', 'formula');
-  if (item.statement) {
+  if (item.problem) {
+    formula.className = 'task-problem';
+    formula.textContent = item.problem;
+  } else if (item.statement) {
     card.setAttribute('data-custom-statement', '');
     formula.append(...formulaParts(item.statement));
   } else if (item.equation) {
@@ -190,7 +206,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   }
   const answer = element('details');
   const answerText = element('p', 'formula answer');
-  if (item.statement || item.equation) {
+  if (item.problem || item.statement || item.equation) {
     answerText.append(...formulaParts(item.answer));
   } else {
     const [a, b, q] = item.answer.map(signed);
@@ -216,6 +232,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     if (inSelection) render();
     else paintToggle();
   });
+  if (item.source) title.append(element('span', 'task-origin', item.source));
   heading.append(title, toggle);
   card.append(heading);
   if (inSelection) {
@@ -285,7 +302,7 @@ function renderExercises(collection, number) {
 function exerciseSource(entry) {
   const n = entry.route.split('/')[1];
   return entry.section.label + (entry.section.id === '9' ? '' : ' · ' + entry.section.detail)
-    + ' · № ' + n + ' · задание ' + entry.number;
+    + ' · № ' + n + ' · задание ' + entry.number + (entry.item.source ? ' · ' + entry.item.source : '');
 }
 
 function renderSelection() {
