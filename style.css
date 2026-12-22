@@ -62,11 +62,12 @@ h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.02; letter-spacing: -
 .bank-header p, .empty p { margin-bottom: 0; color: var(--muted) }
 .controls { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-block: 16px }
 .control-label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 650; font-size: .9rem }
+select { max-width: 100% }
 select, .button { border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); padding: 8px 11px }
 .button { display: inline-flex; align-items: center; min-height: 42px; text-decoration: none; font-weight: 650; cursor: pointer }
 .button:disabled { opacity: .48; cursor: default }
 .task-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px }
-.task { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px }
+.task { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px }
 .task h3 { font-size: .9rem; color: var(--violet); margin-bottom: 7px }
 .formula { font-family: Georgia, serif; font-size: 1.2rem; line-height: 1.6; margin-bottom: 11px }
 .formula strong { font-weight: normal }
