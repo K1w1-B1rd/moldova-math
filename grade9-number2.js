@@ -222,7 +222,6 @@ const grade9Number2 = [
       "17"
     ],
     "figure": "right",
-    "source": "ОГЭ № 15 · ФИПИ 760E4B",
     "id": "n2-021"
   },
   {
@@ -232,7 +231,6 @@ const grade9Number2 = [
       "9"
     ],
     "figure": "right",
-    "source": "ОГЭ № 15 · ФИПИ 760845",
     "id": "n2-022"
   },
   {
@@ -242,7 +240,6 @@ const grade9Number2 = [
       "15"
     ],
     "figure": "equiHeight",
-    "source": "ОГЭ № 15 · ФИПИ BD0443",
     "id": "n2-023"
   },
   {
@@ -252,7 +249,6 @@ const grade9Number2 = [
       "0,4"
     ],
     "figure": "right",
-    "source": "ОГЭ № 15 · ФИПИ 20BC46",
     "id": "n2-024"
   },
   {
@@ -262,7 +258,6 @@ const grade9Number2 = [
       "18"
     ],
     "figure": "right",
-    "source": "ОГЭ № 15 · ФИПИ 916443",
     "id": "n2-025"
   },
   {
@@ -272,7 +267,6 @@ const grade9Number2 = [
       "21°"
     ],
     "figure": "external",
-    "source": "ОГЭ № 15 · ФИПИ EAE145",
     "id": "n2-026"
   },
   {
@@ -282,7 +276,6 @@ const grade9Number2 = [
       "36°"
     ],
     "figure": "isosceles",
-    "source": "ОГЭ № 15 · ФИПИ 64AC4E",
     "id": "n2-027"
   },
   {
@@ -292,7 +285,6 @@ const grade9Number2 = [
       "24°"
     ],
     "figure": "bisector",
-    "source": "ОГЭ № 15 · ФИПИ 39A249",
     "id": "n2-028"
   },
   {
@@ -410,7 +402,6 @@ const grade9Number2 = [
       "48"
     ],
     "figure": "incircle",
-    "source": "ОГЭ № 16 · ФИПИ 41D84A",
     "id": "n2-041"
   },
   {
@@ -420,7 +411,6 @@ const grade9Number2 = [
       "60°"
     ],
     "figure": "diameter",
-    "source": "ОГЭ № 16 · ФИПИ FE3D40",
     "id": "n2-042"
   },
   {
@@ -430,7 +420,6 @@ const grade9Number2 = [
       "8"
     ],
     "figure": "equiCircle",
-    "source": "ОГЭ № 16 · ФИПИ B0A54A",
     "id": "n2-043"
   },
   {
@@ -440,7 +429,6 @@ const grade9Number2 = [
       "32°"
     ],
     "figure": "cyclicDiagonals",
-    "source": "ОГЭ № 16 · ФИПИ BE804A",
     "id": "n2-044"
   },
   {
@@ -450,7 +438,6 @@ const grade9Number2 = [
       "121°"
     ],
     "figure": "cyclicTrap",
-    "source": "ОГЭ № 16 · ФИПИ D5834D",
     "id": "n2-045"
   },
   {
@@ -460,7 +447,6 @@ const grade9Number2 = [
       "8"
     ],
     "figure": "squareCircle",
-    "source": "ОГЭ № 16 · ФИПИ 994045",
     "id": "n2-046"
   },
   {
@@ -470,7 +456,6 @@ const grade9Number2 = [
       "18"
     ],
     "figure": "obtuseCircle",
-    "source": "ОГЭ № 16 · ФИПИ F216F4",
     "id": "n2-047"
   },
   {
@@ -607,7 +592,6 @@ const grade9Number2 = [
       "12"
     ],
     "figure": "parallelDiag",
-    "source": "ОГЭ № 17 · ФИПИ F77141",
     "id": "n2-062"
   },
   {
@@ -779,7 +763,6 @@ const grade9Number2 = [
       "116°"
     ],
     "figure": "rightTrap",
-    "source": "ОГЭ № 17 · ФИПИ 4F5745",
     "id": "n2-081"
   },
   {
@@ -789,7 +772,6 @@ const grade9Number2 = [
       "22"
     ],
     "figure": "squareDiag",
-    "source": "ОГЭ № 17 · ФИПИ FA194C",
     "id": "n2-082"
   },
   {
