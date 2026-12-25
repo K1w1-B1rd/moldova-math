@@ -69,7 +69,7 @@ const sections = [
 const bank = {
   '9/8': {
     title: 'Планиметрия в несколько шагов',
-    description: 'Найди площади и длины, применяя несколько свойств фигур. В последнем разделе обоснуй решение.',
+    description: 'Найди площади и длины, применяя несколько свойств фигур. В задачах на доказательство запиши обоснование.',
     items: grade9Number8,
     pdf: 'Moldova_9_N8_100_zadaniy.pdf',
     types: {
@@ -371,7 +371,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     }
     card.append(options);
   }
-  card.append(answer);
+  if (item.answer.length) card.append(answer);
   return card;
 }
 
