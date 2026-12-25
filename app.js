@@ -67,6 +67,19 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/5': {
+    title: 'Функции и графики',
+    description: 'Читай графики, находи значения функций и сопоставляй формулы с рисунками.',
+    items: grade9Number5,
+    pdf: 'Moldova_9_N5_100_zadaniy.pdf',
+    types: {
+      linear: 'Прямые и прикладные графики',
+      quadratic: 'Квадратичная функция',
+      match: 'Соответствие формул и графиков',
+      special: 'Другие виды функций',
+      properties: 'Значения и свойства функций',
+    },
+  },
   '9/4': {
     title: 'Практические задачи',
     description: 'Находи исходное число по процентам, рассчитывай части целого и количество упаковок.',
@@ -309,6 +322,27 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     card.append(layout);
   } else {
     card.append(formula);
+  }
+  if (item.graphs) {
+    const multiple = item.graphs.length > 1;
+    if (item.graphChoices) {
+      const choices = element('div', 'function-choices');
+      item.graphChoices.forEach((tokens, i) => {
+        const choice = element('span', 'formula');
+        choice.append((item.reverseMatch ? i + 1 : 'АБВ'[i]) + ') ', ...formulaParts(tokens));
+        choices.append(choice);
+      });
+      card.append(choices);
+    }
+    const graphs = element('div', multiple ? 'function-plots multiple' : 'function-plots');
+    item.graphs.forEach((spec, i) => {
+      const figure = element('figure');
+      const label = item.reverseMatch ? 'АБВ'[i] : i + 1;
+      if (multiple) figure.append(element('figcaption', '', label + ')'));
+      figure.append(functionGraphImage(spec, label, multiple));
+      graphs.append(figure);
+    });
+    card.append(graphs);
   }
   if (item.options) {
     const options = element('fieldset', 'inequality-options');
