@@ -2,6 +2,7 @@ const geometryWidth = 144;
 const geometryHeight = 108;
 
 function geometryLayout(kind, ratio) {
+  if (typeof solidKinds !== 'undefined' && solidKinds.has(kind)) return solidGeometryLayout(kind);
   if (typeof advancedGeometryKinds !== 'undefined' && advancedGeometryKinds.has(kind)) return advancedGeometryLayout(kind);
   const edges = [], circles = [], labels = [];
   function path(points, accent = false) {
