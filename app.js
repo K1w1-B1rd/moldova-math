@@ -67,6 +67,19 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/2': {
+    title: 'Планиметрия',
+    description: 'Тренируй свойства треугольников, четырёхугольников и окружностей по коротким задачам с чертежами.',
+    items: grade9Number2,
+    pdf: 'Moldova_9_N2_100_zadaniy.pdf',
+    types: {
+      similar: 'Подобие и средняя линия',
+      triangle: 'Свойства треугольников',
+      circle: 'Свойства окружности',
+      parallel: 'Параллелограмм',
+      quadrilateral: 'Другие четырёхугольники',
+    },
+  },
   '9/6': {
     title: 'Неравенства',
     description: 'Раскрой скобки, найди множество решений или выбери ответ по числовой прямой.',
@@ -277,7 +290,13 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     card.append(origin);
   }
   if (item.prompt) card.append(element('p', 'task-prompt', item.prompt));
-  card.append(formula);
+  if (item.figure) {
+    const layout = element('div', 'geometry-layout');
+    layout.append(formula, geometryImage(item.figure, item.ratio));
+    card.append(layout);
+  } else {
+    card.append(formula);
+  }
   if (item.options) {
     const options = element('fieldset', 'inequality-options');
     options.append(element('legend', 'visually-hidden', 'Варианты ответа'));
