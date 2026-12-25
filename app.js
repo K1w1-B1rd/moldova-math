@@ -67,6 +67,19 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '9/6': {
+    title: 'Неравенства',
+    description: 'Раскрой скобки, найди множество решений или выбери ответ по числовой прямой.',
+    items: grade9Number6,
+    pdf: 'Moldova_9_N6_100_zadaniy.pdf',
+    types: {
+      linear: 'Неравенства со скобками',
+      integer: 'Целые числа и полные квадраты',
+      quadratic: 'Квадратные неравенства',
+      systems: 'Системы неравенств',
+      numberline: 'Неравенства по числовой прямой',
+    },
+  },
   '9/11': {
     title: 'Алгебраические дроби',
     description: 'Находи ОДЗ, упрощай дроби, решай уравнения и определяй множество значений функций.',
@@ -208,6 +221,16 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   if (item.problem) {
     formula.className = 'task-problem';
     formula.textContent = item.problem;
+  } else if (item.system) {
+    const system = element('span', 'inequality-system');
+    const brace = element('span', 'system-brace', '{');
+    brace.setAttribute('aria-hidden', 'true');
+    const lines = element('span', 'system-lines');
+    lines.append(...item.system.map(line => element('span', '', line)));
+    system.append(brace, lines);
+    formula.append(system);
+  } else if (item.axis) {
+    formula.append(numberLineImage(item.axis));
   } else if (item.statement) {
     card.setAttribute('data-custom-statement', '');
     formula.append(...formulaParts(item.statement));
@@ -219,7 +242,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   }
   const answer = element('details');
   const answerText = element('p', 'formula answer');
-  if (item.problem || item.statement || item.equation) {
+  if (item.problem || item.statement || item.equation || item.system || item.axis) {
     answerText.append(...formulaParts(item.answer));
   } else {
     const [a, b, q] = item.answer.map(signed);
@@ -254,7 +277,22 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     card.append(origin);
   }
   if (item.prompt) card.append(element('p', 'task-prompt', item.prompt));
-  card.append(formula, answer);
+  card.append(formula);
+  if (item.options) {
+    const options = element('fieldset', 'inequality-options');
+    options.append(element('legend', 'visually-hidden', 'Варианты ответа'));
+    for (const [index, option] of item.options.entries()) {
+      const row = element('label', 'inequality-option');
+      const radio = element('input');
+      radio.type = 'radio';
+      radio.name = entry.id;
+      const content = typeof option === 'string' ? element('span', 'option-text', option) : numberLineImage(option);
+      row.append(radio, element('span', '', String(index + 1) + ')'), content);
+      options.append(row);
+    }
+    card.append(options);
+  }
+  card.append(answer);
   return card;
 }
 
