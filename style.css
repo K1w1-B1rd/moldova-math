@@ -206,3 +206,6 @@ summary { color: var(--violet); font-size: .92rem; font-weight: 650; cursor: poi
 .function-plots figure { margin: 0; min-width: 0 }
 .function-plots figcaption { color: var(--violet); font-size: .86rem; font-weight: 650 }
 .function-graph { display: block; width: 100%; height: auto }
+
+.math-expression { overflow-x: auto; padding: 5px 0; margin-bottom: 5px }
+.math-expression math { font-size: 1.15em }

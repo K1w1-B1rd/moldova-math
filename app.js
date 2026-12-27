@@ -67,6 +67,22 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/1': {
+    title: 'Вычисления и преобразования',
+    topicFilter: true,
+    description: 'Выбери тему в выпадающем списке. В каждой теме по 20 заданий.',
+    items: grade12RealNumber1,
+    pdf: 'Moldova_12_Real_N1_140_zadaniy.pdf',
+    types: {
+      fractions: 'Дроби',
+      powers: 'Степени',
+      roots: 'Корни',
+      logs: 'Логарифмы',
+      algebra: 'Алгебраические преобразования',
+      trig: 'Тригонометрия',
+      mixed: 'Смешанные задания',
+    },
+  },
   '9/12': {
     title: 'Функции с параметром',
     description: 'Находи значения параметра, исследуй параболу и сравнивай линейные модели.',
@@ -296,7 +312,10 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   const { item } = entry;
   const card = element('article', 'task');
   const formula = element('p', 'formula');
-  if (item.problem) {
+  if (item.math) {
+    formula.className += ' math-expression';
+    formula.append(visibleMath(item.math));
+  } else if (item.problem) {
     formula.className = 'task-problem';
     formula.textContent = item.problem;
   } else if (item.system) {
@@ -320,7 +339,9 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   }
   const answer = element('details');
   const answerText = element('p', 'formula answer');
-  if (item.problem || item.statement || item.equation || item.system || item.axis) {
+  if (item.math) {
+    answerText.append(visibleMath(item.mathAnswer));
+  } else if (item.problem || item.statement || item.equation || item.system || item.axis) {
     answerText.append(...formulaParts(item.answer));
   } else {
     const [a, b, q] = item.answer.map(signed);
@@ -383,6 +404,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     });
     card.append(graphs);
   }
+  if (item.note) card.append(element('p', 'task-prompt', item.note));
   if (item.options) {
     const options = element('fieldset', 'inequality-options');
     options.append(element('legend', 'visually-hidden', 'Варианты ответа'));
@@ -397,7 +419,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     }
     card.append(options);
   }
-  if (item.answer.length) card.append(answer);
+  if (item.mathAnswer || item.answer.length) card.append(answer);
   return card;
 }
 
@@ -414,9 +436,9 @@ function renderExercises(collection, number) {
   heading.append(title, pdf);
 
   const controls = element('div', 'controls');
-  const filterLabel = element('label', 'control-label', 'Тип задания');
+  const filterLabel = element('label', 'control-label', collection.topicFilter ? 'Тема' : 'Тип задания');
   const filter = element('select');
-  for (const [value, name] of [['', 'Все типы'], ...Object.entries(collection.types)]) {
+  for (const [value, name] of [['', collection.topicFilter ? 'Все темы' : 'Все типы'], ...Object.entries(collection.types)]) {
     const option = element('option', '', name);
     option.value = value;
     filter.append(option);
