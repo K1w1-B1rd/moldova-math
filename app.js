@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/9': {
+    title: 'Функции и прогрессии',
+    topicFilter: true,
+    description: 'В каждой теме по 20 заданий. В разделе «В формате BAC» собраны задачи разных типов.',
+    items: grade12RealNumber9,
+    pdf: 'Moldova_12_Real_N9_120_zadaniy.pdf',
+    types: {
+      range: 'Множество значений функции',
+      monotonicity: 'Монотонность функций и сравнение',
+      sequences: 'Монотонность последовательностей',
+      arithmetic: 'Арифметическая прогрессия',
+      geometric: 'Геометрическая прогрессия',
+      bac: 'В формате BAC',
+    },
+  },
   '12-real/5': {
     title: 'Неравенства и матрицы',
     topicFilter: true,
