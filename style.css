@@ -208,4 +208,5 @@ summary { color: var(--violet); font-size: .92rem; font-weight: 650; cursor: poi
 .function-graph { display: block; width: 100%; height: auto }
 
 .math-expression { overflow-x: auto; padding: 5px 0; margin-bottom: 5px }
+.math-answer { overflow-x: auto }
 .math-expression math { font-size: 1.15em }

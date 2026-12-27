@@ -67,6 +67,26 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/2': {
+    title: 'Уравнения и неравенства',
+    topicFilter: true,
+    description: 'В каждой теме по 10 уравнений и 10 неравенств.',
+    items: grade12RealNumber2,
+    pdf: 'Moldova_12_Real_N2_140_zadaniy.pdf',
+    types: {
+      linear: 'Линейные',
+      quadratic: 'Квадратные',
+      rational: 'Дробно-рациональные',
+      radical: 'Иррациональные',
+      exp: 'Показательные',
+      log: 'Логарифмические',
+      trig: 'Тригонометрические',
+    },
+    kinds: {
+      equation: 'Уравнения',
+      inequality: 'Неравенства',
+    },
+  },
   '12-real/1': {
     title: 'Вычисления и преобразования',
     topicFilter: true,
@@ -340,6 +360,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
   const answer = element('details');
   const answerText = element('p', 'formula answer');
   if (item.math) {
+    answerText.className += ' math-answer';
     answerText.append(visibleMath(item.mathAnswer));
   } else if (item.problem || item.statement || item.equation || item.system || item.axis) {
     answerText.append(...formulaParts(item.answer));
@@ -444,9 +465,21 @@ function renderExercises(collection, number) {
     filter.append(option);
   }
   filterLabel.append(filter);
+  const kindFilter = collection.kinds ? element('select') : null;
+  controls.append(filterLabel);
+  if (kindFilter) {
+    const kindLabel = element('label', 'control-label', 'Тип задания');
+    for (const [value, name] of [['', 'Все типы'], ...Object.entries(collection.kinds)]) {
+      const option = element('option', '', name);
+      option.value = value;
+      kindFilter.append(option);
+    }
+    kindLabel.append(kindFilter);
+    controls.append(kindLabel);
+  }
   const total = element('span');
   total.setAttribute('aria-live', 'polite');
-  controls.append(filterLabel, total);
+  controls.append(total);
 
   const tasks = element('div', 'task-grid');
   const pager = element('nav', 'pager');
@@ -460,7 +493,10 @@ function renderExercises(collection, number) {
   const pageSize = 10;
   let page = 0;
   function showPage() {
-    const selected = collection.entries.filter(entry => !filter.value || entry.item.type === filter.value);
+    const selected = collection.entries.filter(({ item }) =>
+      (!filter.value || item.type === filter.value) &&
+      (!kindFilter?.value || item.kind === kindFilter.value)
+    );
     const pages = Math.ceil(selected.length / pageSize);
     const start = page * pageSize;
     tasks.replaceChildren(...selected.slice(start, start + pageSize).map(entry => taskCard(entry)));
@@ -470,7 +506,9 @@ function renderExercises(collection, number) {
     next.disabled = page + 1 >= pages;
     pager.hidden = pages <= 1;
   }
-  filter.addEventListener('change', () => { page = 0; showPage(); });
+  function applyFilters() { page = 0; showPage(); }
+  filter.addEventListener('change', applyFilters);
+  kindFilter?.addEventListener('change', applyFilters);
   prev.addEventListener('click', () => { page -= 1; showPage(); tasks.scrollIntoView({ block: 'start' }); });
   next.addEventListener('click', () => { page += 1; showPage(); tasks.scrollIntoView({ block: 'start' }); });
   bankNode.append(heading, controls, tasks, pager);
