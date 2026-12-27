@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/4': {
+    title: 'Комплексные числа',
+    topicFilter: true,
+    description: 'В каждой теме по 20 заданий. Многошаговые задачи собраны в разделе «В формате BAC».',
+    items: grade12RealNumber4,
+    pdf: 'Moldova_12_Real_N4_120_zadaniy.pdf',
+    types: {
+      arithmetic: 'Действия в алгебраической форме',
+      conjugate: 'Модуль и сопряжённое число',
+      trigonometric: 'Тригонометрическая форма',
+      powers: 'Степени и формула Муавра',
+      equations: 'Уравнения в комплексных числах',
+      bac: 'В формате BAC',
+    },
+  },
   '12-real/3': {
     title: 'Многочлены',
     topicFilter: true,

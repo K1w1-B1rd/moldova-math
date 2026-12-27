@@ -18,6 +18,13 @@ function mathMarkup(expression) {
   }
   const [kind,...args]=expression;
   if (kind==='root' && args[1]==='2') return mathElement('msqrt', mathMarkup(args[0]));
+  if (kind==='overline') {
+    const accent = mathElement('mo','¯');
+    accent.setAttribute('stretchy','true');
+    const marked = mathElement('mover', mathMarkup(args[0]), accent);
+    marked.setAttribute('accent','true');
+    return marked;
+  }
   const tags={row:'mrow',frac:'mfrac',sup:'msup',sub:'msub',root:'mroot'};
   return mathElement(tags[kind],...args.map(mathMarkup));
 }
@@ -38,6 +45,16 @@ function mathPdfBox(doc, expression, size) {
     };
   }
   const [kind,...args]=expression;
+  if(kind==='overline') {
+    const body=mathPdfBox(doc,args[0],size);
+    const gap=mm*0.12;
+    return {...body,top:body.top+gap,draw(x,y){
+      body.draw(x,y);
+      doc.setDrawColor('#292144');
+      doc.setLineWidth(0.18);
+      doc.line(x,y-body.top,x+body.width,y-body.top);
+    }};
+  }
   if(kind==='row') {
     const parts=args.map(arg=>mathPdfBox(doc,arg,size));
     return {
