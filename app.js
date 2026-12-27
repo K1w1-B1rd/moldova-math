@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/12': {
+    title: 'Бином Ньютона',
+    topicFilter: true,
+    description: '120 заданий, по 20 на тему. В блоке «Параметры и сравнение разложений» собраны многошаговые задачи.',
+    items: grade12RealNumber12,
+    pdf: 'Moldova_12_Real_N12_120_zadaniy.pdf',
+    types: {
+      expansion: 'Разложение и нумерация членов',
+      coefficient: 'Члены и коэффициенты при степенях',
+      constant: 'Член, не содержащий переменной',
+      exponent: 'Нахождение показателя степени',
+      rational: 'Количество рациональных членов',
+      parameters: 'Параметры и сравнение разложений',
+    },
+  },
   '12-real/11': {
     title: 'Вероятность и комбинаторика',
     topicFilter: true,
