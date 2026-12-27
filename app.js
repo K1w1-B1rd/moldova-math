@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/5': {
+    title: 'Неравенства и матрицы',
+    topicFilter: true,
+    description: 'В каждой теме по 20 заданий. В смешанных неравенствах встречаются дроби, модули и условия на область определения.',
+    items: grade12RealNumber5,
+    pdf: 'Moldova_12_Real_N5_120_zadaniy.pdf',
+    types: {
+      determinants: 'Определители и параметры',
+      inverse: 'Обратимость матриц',
+      exponential: 'Показательные неравенства',
+      logarithmic: 'Логарифмические неравенства',
+      radical: 'Иррациональные неравенства',
+      mixed: 'Смешанные неравенства',
+    },
+  },
   '12-real/4': {
     title: 'Комплексные числа',
     topicFilter: true,

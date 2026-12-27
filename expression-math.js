@@ -17,6 +17,12 @@ function mathMarkup(expression) {
     return node;
   }
   const [kind,...args]=expression;
+  if (kind==='matrix') {
+    const table=mathElement('mtable', ...args.map(row =>
+      mathElement('mtr', ...row.map(value => mathElement('mtd', mathMarkup(value))))
+    ));
+    return mathElement('mrow', mathMarkup('('), table, mathMarkup(')'));
+  }
   if (kind==='root' && args[1]==='2') return mathElement('msqrt', mathMarkup(args[0]));
   if (kind==='overline') {
     const accent = mathElement('mo','¯');
@@ -45,6 +51,37 @@ function mathPdfBox(doc, expression, size) {
     };
   }
   const [kind,...args]=expression;
+  if(kind==='matrix') {
+    const rows=args.map(row=>row.map(value=>mathPdfBox(doc,value,size*0.86)));
+    const columnWidths=rows[0].map((_,i)=>Math.max(...rows.map(row=>row[i].width)));
+    const rowBounds=rows.map(row=>({
+      top:Math.max(...row.map(cell=>cell.top)),
+      bottom:Math.max(...row.map(cell=>cell.bottom)),
+    }));
+    const rowGap=mm*0.28, columnGap=mm*0.65, padding=mm*0.72;
+    const height=rowBounds.reduce((sum,row)=>sum+row.top+row.bottom,0)+rowGap*(rows.length-1);
+    const width=columnWidths.reduce((sum,w)=>sum+w,0)+columnGap*(columnWidths.length-1)+padding*2;
+    const top=height/2+mm*0.26, bottom=height-top;
+    return {width,top,bottom,draw(x,y){
+      let rowTop=y-top;
+      rows.forEach((row,i)=>{
+        let left=x+padding;
+        const baseline=rowTop+rowBounds[i].top;
+        row.forEach((cell,j)=>{
+          cell.draw(left+(columnWidths[j]-cell.width)/2,baseline);
+          left+=columnWidths[j]+columnGap;
+        });
+        rowTop+=rowBounds[i].top+rowBounds[i].bottom+rowGap;
+      });
+      doc.setDrawColor('#292144');
+      doc.setLineWidth(0.20);
+      for (const [edge,direction] of [[x+padding*0.65,-1],[x+width-padding*0.65,1]]) {
+        const bend=padding*0.70*direction;
+        const span=bottom+top;
+        doc.lines([[bend,span*0.22,bend,span*0.78,0,span]],edge,y-top,[1,1],'S');
+      }
+    }};
+  }
   if(kind==='overline') {
     const body=mathPdfBox(doc,args[0],size);
     const gap=mm*0.12;
