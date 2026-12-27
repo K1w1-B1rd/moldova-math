@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/8': {
+    title: 'Треугольники и окружности',
+    topicFilter: true,
+    description: '120 задач с чертежами, по 20 в каждой теме.',
+    items: grade12RealNumber8,
+    pdf: 'Moldova_12_Real_N8_120_zadaniy.pdf',
+    types: {
+      trig: 'Углы, теоремы синусов и косинусов',
+      bisector: 'Биссектрисы и площади',
+      median: 'Медианы и центр тяжести',
+      cyclic: 'Вписанные четырёхугольники',
+      similar: 'Подобие и фигуры внутри треугольника',
+      extra: 'Дополнительные задания',
+    },
+  },
   '12-real/7': {
     title: 'Стереометрия',
     topicFilter: true,
