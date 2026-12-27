@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/6': {
+    title: 'Планиметрия',
+    topicFilter: true,
+    description: '120 задач с чертежами, по 20 в каждой теме.',
+    items: grade12RealNumber6,
+    pdf: 'Moldova_12_Real_N6_120_zadaniy.pdf',
+    types: {
+      distance: 'Расстояния до прямой и проекции',
+      circle: 'Хорды и углы в окружности',
+      triangles: 'Треугольники',
+      quads: 'Трапеции и четырёхугольники',
+      tangents: 'Касательные и секущие',
+      extra: 'Дополнительные задания',
+    },
+  },
   '12-real/12': {
     title: 'Бином Ньютона',
     topicFilter: true,
