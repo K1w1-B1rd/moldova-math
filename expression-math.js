@@ -9,7 +9,7 @@ function mathElement(name,...children) {
 function mathMarkup(expression) {
   if (typeof expression === 'string') {
     const operator = /^[+−·:=<>(),;]$/u.test(expression);
-    const identifier = /^(log|sin|cos|tg|[a-zαβγπ])$/u.test(expression);
+    const identifier = /^(lim|ln|log|sin|cos|tg|[a-zαβγπ])$/u.test(expression);
     const number = /^−?\d+(,\d+)?$/u.test(expression);
     const name = operator ? 'mo' : identifier ? 'mi' : number ? 'mn' : 'mtext';
     const node=mathElement(name);
@@ -31,7 +31,7 @@ function mathMarkup(expression) {
     marked.setAttribute('accent','true');
     return marked;
   }
-  const tags={row:'mrow',frac:'mfrac',sup:'msup',sub:'msub',root:'mroot'};
+  const tags={row:'mrow',frac:'mfrac',sup:'msup',sub:'msub',under:'munder',root:'mroot'};
   return mathElement(tags[kind],...args.map(mathMarkup));
 }
 
@@ -125,6 +125,14 @@ function mathPdfBox(doc, expression, size) {
   }
   const base=mathPdfBox(doc,args[0],size);
   const mark=mathPdfBox(doc,args[1],size*0.68);
+  if(kind==='under') {
+    const width=Math.max(base.width,mark.width);
+    const offset=base.bottom+mark.top+mm*0.08;
+    return {width,top:base.top,bottom:offset+mark.bottom,draw(x,y){
+      base.draw(x+(width-base.width)/2,y);
+      mark.draw(x+(width-mark.width)/2,y+offset);
+    }};
+  }
   const offset=kind==='sup' ? -base.top*0.67-mark.bottom : Math.max(mm*0.25,base.bottom*0.6);
   return {width:base.width+mark.width,top:Math.max(base.top,mark.top-offset),bottom:Math.max(base.bottom,mark.bottom+offset),draw(x,y){
     base.draw(x,y);mark.draw(x+base.width,y+offset);
@@ -148,4 +156,32 @@ function writeMathPdf(doc,item,layout,x,y) {
   box.draw(x,baseline);
   doc.setFontSize(10);
   notes.forEach((note,i)=>doc.text(note,x,baseline+box.bottom+5+i*4.8));
+}
+
+function partLabel(index) { return 'abc'[index]+')'; }
+
+function multipartPdfLayout(doc,item,width) {
+  const intro=mathPdfBox(doc,item.math,13);
+  const parts=item.parts.map((part,index)=>{
+    doc.setFontSize(10);
+    const lines=doc.splitTextToSize(partLabel(index)+' '+part.prompt,width);
+    const formula=part.math ? mathPdfBox(doc,part.math,12.5) : null;
+    return {lines,formula,height:lines.length*4.6+(formula ? formula.top+formula.bottom+2 : 0)};
+  });
+  return {intro,parts,height:intro.top+intro.bottom+8+parts.reduce((sum,part)=>sum+part.height+4,0)};
+}
+
+function writeMathPartPdf(doc,part,x,top) {
+  doc.setFontSize(10);
+  part.lines.forEach((line,i)=>doc.text(line,x,top+3.4+i*4.6));
+  if (part.formula) part.formula.draw(x,top+part.lines.length*4.6+1+part.formula.top);
+}
+
+function writeMultipartPdf(doc,layout,x,top) {
+  layout.intro.draw(x,top+layout.intro.top);
+  let at=top+layout.intro.top+layout.intro.bottom+4;
+  for (const part of layout.parts) {
+    writeMathPartPdf(doc,part,x,at);
+    at+=part.height+4;
+  }
 }

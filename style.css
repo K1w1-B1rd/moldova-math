@@ -210,3 +210,6 @@ summary { color: var(--violet); font-size: .92rem; font-weight: 650; cursor: poi
 .math-expression { overflow-x: auto; padding: 5px 0; margin-bottom: 5px }
 .math-answer { overflow-x: auto }
 .math-expression math { font-size: 1.15em }
+.math-task-parts { margin: 0 0 12px; padding: 0; list-style: none }
+.math-task-parts li { margin-block: 9px }
+.math-task-parts .math-expression { margin: 1px 0 0 }

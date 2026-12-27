@@ -88,8 +88,9 @@ function makeSelectionPdf(entries, fontBinary, Pdf) {
     const problemWidth = pageWidth - margin * 2 - (item.figure ? diagramWidth + 6 : 0);
     const lines = item.problem ? doc.splitTextToSize(item.problem, problemWidth) : [];
     const inequality = typeof item.id === 'string' && item.id.startsWith('n6-');
-    const math = item.math ? mathPdfLayout(doc,item,pageWidth-2*margin) : null;
-    const height = math ? math.height+8 : item.graphs ? functionRowsHeight(item) + 10 : inequality ? inequalityRowsHeight(item) + 15 : item.problem ? Math.max(item.figure ? 49 : 0, 16 + lines.length * 5) : 31;
+    const multipart = item.parts ? multipartPdfLayout(doc,item,pageWidth-2*margin) : null;
+    const math = item.math && !multipart ? mathPdfLayout(doc,item,pageWidth-2*margin) : null;
+    const height = multipart ? multipart.height+12 : math ? math.height+8 : item.graphs ? functionRowsHeight(item) + 10 : inequality ? inequalityRowsHeight(item) + 15 : item.problem ? Math.max(item.figure ? 49 : 0, 16 + lines.length * 5) : 31;
     if (row + height > 275) {
       doc.addPage();
       row = 56;
@@ -99,7 +100,9 @@ function makeSelectionPdf(entries, fontBinary, Pdf) {
     doc.setTextColor('#503885');
     doc.text((index + 1) + '.  ' + entry.source, margin, row);
     doc.setTextColor('#292144');
-    if (math) {
+    if (multipart) {
+      writeMultipartPdf(doc,multipart,margin,row+6);
+    } else if (math) {
       writeMathPdf(doc,item,math,margin,row+6);
     } else if (item.graphs) {
       writeFunctionGraphs(doc, item, margin, row + 7, pageWidth - 2*margin);

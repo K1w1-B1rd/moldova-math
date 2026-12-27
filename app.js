@@ -67,6 +67,23 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/10': {
+    title: 'Математический анализ',
+    topicFilter: true,
+    description: '40 вариантов по три связанных подпункта. Выбери тип функции или комплект в формате BAC.',
+    items: grade12RealNumber10,
+    pdf: 'Moldova_12_Real_N10_40_variantov.pdf',
+    types: {
+      expBac: 'Формат BAC · касательная, предел, деление площади',
+      logBac: 'Формат BAC · экстремум, асимптота, первообразная',
+      exp: 'Показательные функции',
+      rational: 'Дробно-рациональные функции',
+      convexity: 'Дроби и выпуклость',
+      polynomial: 'Многочлены',
+      radical: 'Функции с корнями',
+      trig: 'Тригонометрические функции',
+    },
+  },
   '12-real/9': {
     title: 'Функции и прогрессии',
     topicFilter: true,
@@ -418,8 +435,14 @@ function taskCard(entry, inSelection = false, position = entry.number) {
       element('span', 'expression', 'b = ' + item.b), '.');
   }
   const answer = element('details');
-  const answerText = element('p', 'formula answer');
-  if (item.math) {
+  const answerText = item.parts ? element('div') : element('p', 'formula answer');
+  if (item.parts) {
+    item.parts.forEach((part, index) => {
+      const line = element('p', 'formula answer math-answer');
+      line.append(partLabel(index) + ' ', visibleMath(part.answer));
+      answerText.append(line);
+    });
+  } else if (item.math) {
     answerText.className += ' math-answer';
     answerText.append(visibleMath(item.mathAnswer));
   } else if (item.problem || item.statement || item.equation || item.system || item.axis) {
@@ -428,9 +451,10 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     const [a, b, q] = item.answer.map(signed);
     answerText.append('a = ' + a + ', b = ' + b + ', ', fraction('b', 'a'), ' = ' + q);
   }
-  answer.append(element('summary', '', 'Показать ответ'), answerText);
+  const answerLabel = item.parts ? 'ответы' : 'ответ';
+  answer.append(element('summary', '', 'Показать ' + answerLabel), answerText);
   answer.addEventListener('toggle', () => {
-    answer.firstElementChild.textContent = answer.open ? 'Скрыть ответ' : 'Показать ответ';
+    answer.firstElementChild.textContent = (answer.open ? 'Скрыть ' : 'Показать ') + answerLabel;
   });
   const heading = element('div', 'task-heading');
   const title = element('h3', '', 'Задание ' + String(position).padStart(2, '0'));
@@ -463,6 +487,21 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     card.append(layout);
   } else {
     card.append(formula);
+  }
+  if (item.parts) {
+    const parts = element('ol', 'math-task-parts');
+    item.parts.forEach((part, index) => {
+      const li = element('li');
+      const label = element('strong', '', partLabel(index) + ' ');
+      li.append(label, part.prompt);
+      if (part.math) {
+        const expression = element('p', 'formula math-expression');
+        expression.append(visibleMath(part.math));
+        li.append(expression);
+      }
+      parts.append(li);
+    });
+    card.append(parts);
   }
   if (item.graphs) {
     const multiple = item.graphs.length > 1;
@@ -500,7 +539,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
     }
     card.append(options);
   }
-  if (item.mathAnswer || item.answer.length) card.append(answer);
+  if (item.parts || item.mathAnswer || item.answer.length) card.append(answer);
   return card;
 }
 
