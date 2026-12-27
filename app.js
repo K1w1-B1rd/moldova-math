@@ -24,7 +24,7 @@ const heroCards = {
     ['Треугольники и окружности', 'S = ½ab sin C', '∠A = 2∠B', 'shape', 24],
     ['Функции и прогрессии', 'f(x) = 3 − 2|x|', 'bₙ₊₁ = q · bₙ', 'line', 285],
     ['Производная и касательная', 'f′(x₀) = k', 'y = kx + b', 'axes', 214],
-    ['Вероятность', 'P(A) = m : n', '0 ≤ P(A) ≤ 1', 'dots', 152],
+    ['Вероятность и комбинаторика', 'P(A) = m : n', '0 ≤ P(A) ≤ 1', 'dots', 152],
     ['Бином Ньютона', '(a + b)²', 'a² + 2ab + b²', 'grid', 320],
   ],
   '12-human': [
@@ -67,6 +67,21 @@ const sections = [
   { id: '12-human', label: '12-й класс', detail: 'Гуманитарный профиль · BAC', count: 14 },
 ];
 const bank = {
+  '12-real/11': {
+    title: 'Вероятность и комбинаторика',
+    topicFilter: true,
+    description: '100 заданий в формате BAC и 20 дополнительных задач по образцу профильного ЕГЭ.',
+    items: grade12RealNumber11,
+    pdf: 'Moldova_12_Real_N11_120_zadaniy.pdf',
+    types: {
+      selection: 'Выбор объектов и геометрические конфигурации',
+      order: 'Порядок, группы и составление чисел',
+      trials: 'Монеты, кости и первый успех',
+      bernoulli: 'Число успехов в серии испытаний',
+      conditional: 'Условная и полная вероятность',
+      ege: 'Профильный ЕГЭ · вероятность',
+    },
+  },
   '12-real/10': {
     title: 'Математический анализ',
     topicFilter: true,
@@ -442,7 +457,7 @@ function taskCard(entry, inSelection = false, position = entry.number) {
       line.append(partLabel(index) + ' ', visibleMath(part.answer));
       answerText.append(line);
     });
-  } else if (item.math) {
+  } else if (item.mathAnswer) {
     answerText.className += ' math-answer';
     answerText.append(visibleMath(item.mathAnswer));
   } else if (item.problem || item.statement || item.equation || item.system || item.axis) {
